@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Clone - Task Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                    </svg>
+                    <h1>Linear Clone</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="new-task-btn" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2v20M2 12h20"/>
+                        </svg>
+                        New Issue
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="sidebar">
+                <nav class="nav">
+                    <div class="nav-section">
+                        <h3>Views</h3>
+                        <ul>
+                            <li><a href="#" class="nav-item active">All Issues</a></li>
+                            <li><a href="#" class="nav-item">Active</a></li>
+                            <li><a href="#" class="nav-item">Backlog</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-section">
+                        <h3>Projects</h3>
+                        <ul id="projects-list">
+                            <!-- Projects will be populated here -->
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="content">
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <h2 id="view-title">All Issues</h2>
+                        <span id="task-count" class="count">0 issues</span>
+                    </div>
+                    <div class="toolbar-right">
+                        <input type="text" id="search-input" class="search-input" placeholder="Search issues...">
+                        <select id="filter-select" class="filter-select">
+                            <option value="all">All Status</option>
+                            <option value="backlog">Backlog</option>
+                            <option value="todo">Todo</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="board">
+                    <div class="column" data-status="backlog">
+                        <div class="column-header">
+                            <h3>Backlog</h3>
+                            <span class="column-count">0</span>
+                        </div>
+                        <div class="column-content" id="backlog-column"></div>
+                    </div>
+
+                    <div class="column" data-status="todo">
+                        <div class="column-header">
+                            <h3>Todo</h3>
+                            <span class="column-count">0</span>
+                        </div>
+                        <div class="column-content" id="todo-column"></div>
+                    </div>
+
+                    <div class="column" data-status="in-progress">
+                        <div class="column-header">
+                            <h3>In Progress</h3>
+                            <span class="column-count">0</span>
+                        </div>
+                        <div class="column-content" id="in-progress-column"></div>
+                    </div>
+
+                    <div class="column" data-status="done">
+                        <div class="column-header">
+                            <h3>Done</h3>
+                            <span class="column-count">0</span>
+                        </div>
+                        <div class="column-content" id="done-column"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Task Modal -->
+        <div id="task-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">New Issue</h3>
+                    <button id="close-modal" class="btn-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <form id="task-form">
+                        <div class="form-group">
+                            <label for="task-title">Title</label>
+                            <input type="text" id="task-title" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-description">Description</label>
+                            <textarea id="task-description" class="form-textarea" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="task-status">Status</label>
+                                <select id="task-status" class="form-select">
+                                    <option value="backlog">Backlog</option>
+                                    <option value="todo">Todo</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="done">Done</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-priority">Priority</label>
+                                <select id="task-priority" class="form-select">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-project">Project</label>
+                            <select id="task-project" class="form-select">
+                                <option value="general">General</option>
+                            </select>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Create Issue</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dist/index.js"></script>
+</body>
+</html>
